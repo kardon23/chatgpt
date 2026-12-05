@@ -3,6 +3,9 @@ name: Build Hoosh Offline APK
 on:
   push:
     branches: [ main ]
+    paths:
+      - 'HooshOfflineNative-Source.zip'
+      - '.github/workflows/android-build.yml'
   workflow_dispatch:
 
 permissions:
@@ -18,7 +21,7 @@ jobs:
 
       - name: Extract Android project
         run: |
-          tar -xzf HooshOfflineNative.tar.gz
+          unzip -q HooshOfflineNative-Source.zip
           test -f HooshOfflineNative/app/build.gradle.kts
           test -f HooshOfflineNative/app/src/main/cpp/CMakeLists.txt
 
